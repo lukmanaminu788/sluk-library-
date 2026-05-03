@@ -1,0 +1,58 @@
+<div style="text-align:center; padding:10px;">
+  <a href="/borrow.html">Borrow</a> |
+  <a href="/return.html">Return</a> |
+  <a href="/view.html">View</a> |
+  <a href="/login.html">Login</a>
+</div>
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>SLUK LIBRARY SYSTEM</h2>
+
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<script>
+function login(){
+fetch(`/api/login?user=${user.value}&pass=${pass.value}`)
+.then(r=>r.json())
+.then(d=>{
+if(d.status==="ok"){
+window.location="borrow.html";
+}else{
+alert("Login failed");
+}
+});
+}
+</script>
+
+</body>
+</html>
+<script>
+async function login(){
+    const user = document.getElementById("user").value;
+    const pass = document.getElementById("pass").value;
+
+    const res = await fetch(`/api/login?user=${user}&pass=${pass}`);
+    const data = await res.json();
+
+    if(data.status === "ok"){
+        // ✅ SAVE LOGIN
+        localStorage.setItem("loggedIn", "true");
+
+        alert("Login successful");
+        window.location.href = "/borrow.html"; // go to system
+    } else {
+        alert("Invalid login");
+    }
+}
+</script>

@@ -1,0 +1,66 @@
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+    alert("Please login first");
+    window.location.href = "/login.html";
+}
+</script>
+
+
+
+<div style="text-align:center; padding:10px;">
+  <a href="/borrow.html">Borrow</a> |
+  <a href="/return.html">Return</a> |
+  <a href="/view.html">View</a> |
+  <a href="/login.html">Login</a>
+
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Borrow Book</h2>
+
+<input id="name" placeholder="Name">
+<input id="matric" placeholder="Matric">
+<input id="book" placeholder="Book">
+<input id="phone" placeholder="Phone">
+<input id="bdate" placeholder="Borrow Date">
+<input id="rdate" placeholder="Return Date">
+
+<button onclick="borrow()">Submit</button>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+function logout(){
+    localStorage.removeItem("loggedIn");
+    window.location.href = "/login.html";
+}
+</script>
+<script>
+async function borrow(){
+
+const data = {
+name: document.getElementById("name").value,
+matric: document.getElementById("matric").value,
+book: document.getElementById("book").value,
+phone: document.getElementById("phone").value,
+bdate: document.getElementById("bdate").value,
+rdate: document.getElementById("rdate").value
+};
+
+const query = new URLSearchParams(data).toString();
+
+try {
+const res = await fetch("/api/borrow?" + query);
+const text = await res.text();   // IMPORTANT: NOT JSON
+alert(text);
+} catch (err){
+alert("Network error");
+console.log(err);
+}
+
+}
+</script>

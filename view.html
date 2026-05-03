@@ -1,0 +1,92 @@
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+    alert("Please login first");
+    window.location.href = "/login.html";
+}
+</script>
+
+
+<div style="text-align:center; padding:10px;">
+  <a href="/borrow.html">Borrow</a> |
+  <a href="/return.html">Return</a> |
+  <a href="/view.html">View</a> |
+  <a href="/login.html">Login</a>
+</div>
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Library Records</h2>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Matric</th>
+<th>Book</th>
+<th>Phone</th>
+<th>Borrow</th>
+<th>Return</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+<td>
+    <button onclick="del('${r.matric}')">Delete</button>
+</td>
+</table>
+
+
+<script>
+async function loadData() {
+    const res = await fetch("/api/view");
+    const data = await res.json();
+
+    let rows = "";
+
+    data.forEach(r => {
+       rows += `
+<tr>
+    <td>${r.name}</td>
+    <td>${r.matric}</td>
+    <td>${r.book}</td>
+    <td>${r.phone}</td>
+    <td>${r.borrow_date}</td>
+    <td>${r.return_date}</td>
+    <td>${r.status}</td>
+    <td>
+        <button onclick="del('${r.matric}')">Delete</button>
+    </td>
+</tr>
+`;
+    });
+
+    document.getElementById("tableBody").innerHTML = rows;
+}
+
+loadData();
+</script>
+
+<script>
+function del(matric){
+    alert("Deleting: " + matric);
+
+    fetch("/api/delete?matric=" + encodeURIComponent(matric))
+    .then(res => res.text())
+    .then(msg => {
+        alert(msg);
+        location.reload();
+    });
+}
+</script>
+
+</body>
+</html>

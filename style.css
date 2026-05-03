@@ -1,0 +1,42 @@
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Arial;
+    margin:0;
+}
+
+h2{
+    background:#111827;
+    padding:15px;
+    margin:0;
+}
+
+input{
+    display:block;
+    margin:10px auto;
+    padding:10px;
+    width:260px;
+    border-radius:6px;
+    border:none;
+    color:gold;
+}
+
+button{
+    padding:10px 20px;
+    background:gold;
+    border:none;
+    cursor:pointer;
+    margin:10px;
+    font-weight:bold;
+}
+
+table{
+    margin:auto;
+    width:90%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid white;
+    padding:10px;
+}

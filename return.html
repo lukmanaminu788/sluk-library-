@@ -1,0 +1,40 @@
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+    alert("Please login first");
+    window.location.href = "/login.html";
+}
+</script>
+
+<div style="text-align:center; padding:10px;">
+  <a href="/borrow.html">Borrow</a> |
+  <a href="/return.html">Return</a> |
+  <a href="/view.html">View</a> |
+  <a href="/login.html">Login</a>
+</div>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Return Book</h2>
+
+<input id="matric" placeholder="Matric">
+
+<button onclick="ret()">Return</button>
+
+<script>
+function ret(){
+fetch(`/api/return?matric=${matric.value}`)
+.then(r=>r.json())
+.then(d=>{
+alert(d.status);
+});
+}
+</script>
+
+</body>
+</html>
